@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习通 × 爱奇艺 · 校园联合推广方案</title>
+<style>
+:root{
+  --cyan:#16AEDE;
+  --cyan-deep:#0B8FC7;
+  --cyan-light:#E8F7FD;
+  --red:#EE2F2B;
+  --lime:#CDE84A;
+  --ink:#12161A;
+  --gray:#5B6B76;
+  --paper:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  color:var(--ink);background:#F2FAFF;overflow:hidden;-webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+
+/* ===== deck engine ===== */
+#deck{position:fixed;inset:0;transition:transform .75s cubic-bezier(.77,0,.18,1)}
+.slide{position:relative;height:100vh;width:100%;overflow:hidden auto;background:var(--paper)}
+.slide-inner{max-width:1200px;margin:0 auto;padding:5.5vh 48px 64px;min-height:100%;display:flex;flex-direction:column;justify-content:center}
+
+/* ===== nav chrome ===== */
+.hud{position:fixed;z-index:50;user-select:none}
+.hud-left{top:18px;left:24px;display:flex;align-items:center;gap:10px}
+.brand-mark{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;letter-spacing:.02em}
+.dot-cx{width:26px;height:26px;border-radius:8px;background:var(--cyan);display:grid;place-items:center;color:#fff;font-size:12px;font-weight:900}
+.dot-qy{width:26px;height:26px;border-radius:8px;background:var(--red);display:grid;place-items:center;color:#fff;font-size:12px;font-weight:900}
+.logo-img{display:block;border-radius:22%;box-shadow:0 4px 14px rgba(18,22,26,.14);flex:none}
+.logo-pair{display:flex;align-items:center;gap:10px}
+.logo-x{color:var(--gray);font-weight:400}
+.brand-x{color:var(--gray);font-weight:400}
+.hud-right{bottom:22px;right:24px;display:flex;align-items:center;gap:14px}
+.pager{font-size:13px;font-weight:700;color:var(--gray);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.nav-btn{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-size:18px;display:grid;place-items:center;transition:transform .15s,background .15s}
+.nav-btn:hover{background:var(--cyan);transform:scale(1.08)}
+.hud-dots{left:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}
+.hud-dots button{width:9px;height:9px;border-radius:99px;background:#CBD8E0;transition:.25s}
+.hud-dots button.on{background:var(--cyan);height:26px}
+@media (max-width:760px){.hud-dots{display:none}.brand-mark span.txt{display:none}}
+
+/* ===== shared atoms ===== */
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.18em;color:var(--gray);text-transform:uppercase;margin-bottom:14px}
+.kicker::before{content:"";width:34px;height:3px;background:var(--cyan)}
+h1.big{font-size:clamp(34px,4.6vw,62px);line-height:1.12;font-weight:900;letter-spacing:-.01em}
+h2.title{font-size:clamp(26px,3.2vw,44px);line-height:1.15;font-weight:900;margin-bottom:10px}
+.sub{font-size:15px;color:var(--gray);line-height:1.7;max-width:60ch}
+.hl{color:var(--cyan)}
+.hl-red{color:var(--red)}
+.num{font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.card{background:#fff;border:2px solid #E3EEF4;border-radius:18px;padding:22px 24px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(11,143,199,.14);border-color:var(--cyan)}
+.tag{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:13px;padding:5px 14px;border-radius:6px;letter-spacing:.04em}
+.badge{display:inline-block;background:var(--cyan-light);color:var(--cyan-deep);font-weight:700;font-size:12px;padding:4px 12px;border-radius:99px}
+
+.blob{position:absolute;background:var(--cyan);opacity:.12;pointer-events:none}
+.phone-row{display:flex;gap:18px;justify-content:center;align-items:flex-end}
+.phone{background:#fff;border:2px solid #E3EEF4;border-radius:22px;padding:8px;box-shadow:0 16px 36px rgba(18,22,26,.10);flex:0 1 auto;max-width:180px;transition:transform .2s,box-shadow .2s}
+.phone:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(18,22,26,.16)}
+.phone img{border-radius:14px;width:100%;height:32vh;min-height:220px;object-fit:cover;object-position:top;cursor:zoom-in}
+#lightbox{position:fixed;inset:0;z-index:99;background:rgba(8,12,16,.9);display:none;align-items:center;justify-content:center;cursor:zoom-out;padding:4vh 4vw;animation:lbIn .18s ease}
+#lightbox.on{display:flex}
+@keyframes lbIn{from{opacity:0}to{opacity:1}}
+#lightbox img{max-height:86vh;max-width:min(92vw,520px);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.5);cursor:default}
+#lightbox .lb-cap{position:absolute;bottom:4.5vh;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.85);font-size:13px;letter-spacing:.06em}
+#lightbox .lb-close{position:absolute;top:20px;right:24px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:18px;display:grid;place-items:center;cursor:pointer}
+.phone.cap img{object-position:top}
+.phone-lbl{text-align:center;font-size:12px;color:var(--gray);margin-top:6px;font-weight:600}
+
+table.tb{width:100%;border-collapse:collapse;font-size:14px}
+table.tb th{background:var(--ink);color:#fff;font-weight:700;padding:10px 14px;text-align:left}
+table.tb th:first-child{border-radius:12px 0 0 0}
+table.tb th:last-child{border-radius:0 12px 0 0}
+table.tb td{padding:11px 14px;border-bottom:1px solid #E8F0F5;background:#fff}
+table.tb tr:nth-child(even) td{background:#F7FBFD}
+
+.grid{display:grid;gap:18px}
+/* compact layout for dense slides */
+.compact .slide-inner{gap:0}
+.compact .card{padding:14px 20px}
+.compact table.tb{font-size:13px}
+.compact table.tb th{padding:7px 14px}
+.compact table.tb td{padding:7px 14px}
+.compact .phone{max-width:140px;padding:6px;border-radius:16px}
+.compact .phone img{height:21vh;min-height:150px;border-radius:11px}
+.compact .phone-lbl{font-size:11px;margin-top:4px}
+.compact .grid{gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:900px){.g4,.g3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){
+  .slide-inner{padding:6vh 22px 90px}
+  .g4,.g3,.g2{grid-template-columns:1fr}
+  .phone{max-width:140px}
+  .phone img{height:26vh;min-height:170px}
+}
+@media (prefers-reduced-motion:reduce){#deck{transition:none}}
+</style>
+<!-- HTML_VISUAL_TWEAKER:START -->
+<style id="html-tweaker-persisted-styles">
+
+</style>
+<script type="application/json" id="html-tweaker-persisted-rules" data-document-revision="377a9d66-2aee-43c7-8262-94608cca6ca7">[{"selector":"div:nth-of-type(1) > section.slide:nth-of-type(1) > div.slide-inner:nth-of-type(3) > div:nth-of-type(3) > span.badge:nth-of-type(1)","fingerprint":"span|思维拓展 × 2|","properties":{},"textContent":"思维拓展"},{"selector":"div:nth-of-type(1) > section.slide:nth-of-type(1) > div.slide-inner:nth-of-type(3) > div:nth-of-type(3) > span.badge:nth-of-type(2)","fingerprint":"span|基础落地 × 2|","properties":{},"textContent":"基础落地"},{"selector":"div:nth-of-type(1) > section.slide:nth-of-type(2) > div.slide-inner > p.sub","fingerprint":"p|教育类榜单 Top1 的国民级校园 App，是爱奇艺触达学生人群最短的通路。|","properties":{},"textContent":"教育类榜单 Top1 的校园 App，是爱奇艺触达学生人群最短的通路。"},{"selector":"div:nth-of-type(1) > section.slide:nth-of-type(2) > div.slide-inner > div.grid.g4:nth-of-type(2) > div.card:nth-of-type(2) > div.num:nth-of-type(1)","fingerprint":"div|2500万|","properties":{},"textContent":"2000万+"},{"selector":"div:nth-of-type(1) > section.slide:nth-of-type(2) > div.slide-inner > div.grid.g4:nth-of-type(2) > div.card:nth-of-type(4) > div.num:nth-of-type(1)","fingerprint":"div|530万|","properties":{},"textContent":"300w+"},{"selector":"div:nth-of-type(1) > section.slide:nth-of-type(2) > div.slide-inner > div.grid.g4:nth-of-type(2) > div.card:nth-of-type(4) > div:nth-of-type(2)","fingerprint":"div|半月独立访客|","properties":{},"textContent":"学生权益半月独立访客"},{"selector":"section.slide:nth-of-type(4) > div.slide-inner > div.grid.g2:nth-of-type(2) > div.phone-row:nth-of-type(2) > div:nth-of-type(1) > div.phone-lbl:nth-of-type(2)","fingerprint":"div|IP 联动示例|","properties":{},"textContent":"IP 联动素材示例"},{"selector":"section.slide:nth-of-type(4) > div.slide-inner > div.grid.g2:nth-of-type(2) > div.phone-row:nth-of-type(2) > div:nth-of-type(2) > div.phone-lbl:nth-of-type(2)","fingerprint":"div|活动页面示例|","properties":{},"textContent":"爱奇艺IP周边"},{"selector":"div:nth-of-type(1) > section.slide:nth-of-type(5) > div.slide-inner > p.sub","fingerprint":"p|联动学习通书影音兴趣小组，「看 → 分享 → 领证」极低门槛任务，用「会员 + |","properties":{},"textContent":"联动学习通书影音兴趣小组，「看 → 分享 → 领证」低门槛任务，用「会员 + 联合电子证书」驱动低成本长尾拉新。"},{"selector":"div.slide-inner > div.grid.g2:nth-of-type(2) > div:nth-of-type(2) > div.phone-row:nth-of-type(1) > div:nth-of-type(1) > div.phone-lbl:nth-of-type(2)","fingerprint":"div|站内电影小组|","properties":{},"textContent":"打卡领证书活动"},{"selector":"div.slide-inner > div.grid.g2:nth-of-type(2) > div:nth-of-type(2) > div.phone-row:nth-of-type(1) > div:nth-of-type(2) > div.phone-lbl:nth-of-type(2)","fingerprint":"div|小组活动参考|","properties":{},"textContent":"打卡H5示例"},{"selector":"div.slide-inner > div.grid.g2:nth-of-type(2) > div:nth-of-type(2) > div.phone-row:nth-of-type(1) > div:nth-of-type(3) > div.phone-lbl:nth-of-type(2)","fingerprint":"div|活动案例参考|","properties":{},"textContent":"校园大使招募"},{"selector":"div:nth-of-type(1) > section.slide.compact:nth-of-type(6) > div.slide-inner > div.grid.g3:nth-of-type(2) > div.card:nth-of-type(3) > div.num","fingerprint":"div|年卡学生价|","properties":{},"textContent":"会员学生价"},{"selector":"div.grid.g2:nth-of-type(2) > div:nth-of-type(1) > table.tb > tbody > tr:nth-of-type(2) > td:nth-of-type(2)","fingerprint":"td|一键学生认证（学习通身份直连，跳过学信网，3 秒完成）|","properties":{},"textContent":"一键学生认证"},{"selector":"section.slide:nth-of-type(7) > div.slide-inner > div.grid.g2:nth-of-type(2) > div:nth-of-type(1) > div.card:nth-of-type(1) > p","fingerprint":"p|KOC 爆款视频宣传资源位学生权益（参考：智行 / 滴滴抖音案例），到期前推送权|","properties":{},"textContent":"KOC 爆款视频宣传资源位学生权益（参考：智行 / 滴滴抖音案例）。"},{"selector":"section.slide:nth-of-type(7) > div.slide-inner > div.grid.g2:nth-of-type(2) > div.phone-row:nth-of-type(2) > div:nth-of-type(1) > div.phone-lbl:nth-of-type(2)","fingerprint":"div|补给站权益位|","properties":{},"textContent":"补给站资源位"},{"selector":"section.slide:nth-of-type(7) > div.slide-inner > div.grid.g2:nth-of-type(2) > div.phone-row:nth-of-type(2) > div:nth-of-type(2) > div.phone-lbl:nth-of-type(2)","fingerprint":"div|权益落地页|","properties":{},"textContent":"学生权益合集"},{"selector":"div:nth-of-type(1) > section.slide:nth-of-type(8) > div.slide-inner > div.grid.g4:nth-of-type(2) > div.card:nth-of-type(1) > div.num:nth-of-type(3)","fingerprint":"div|10万+/剧|","properties":{},"textContent":"1万+/剧"},{"selector":"div:nth-of-type(1) > section.slide:nth-of-type(8) > div.slide-inner > div.grid.g4:nth-of-type(2) > div.card:nth-of-type(2) > div.num:nth-of-type(3)","fingerprint":"div|5万+/月|","properties":{},"textContent":"1万+/月"},{"selector":"div:nth-of-type(1) > section.slide:nth-of-type(8) > div.slide-inner > div.grid.g4:nth-of-type(2) > div.card:nth-of-type(3) > div.num:nth-of-type(3)","fingerprint":"div|10万+/季|","properties":{},"textContent":"1万+/季"},{"selector":"div:nth-of-type(1) > section.slide:nth-of-type(8) > div.slide-inner > div.grid.g4:nth-of-type(2) > div.card:nth-of-type(4) > div.num:nth-of-type(3)","fingerprint":"div|5万+/月|","properties":{},"textContent":"5万+/年"}]</script>
+<script id="html-tweaker-persisted-runtime">(()=>{const active=()=>!document.documentElement.hasAttribute('data-html-tweaker-active'),n=document.getElementById('html-tweaker-persisted-rules');if(!n||!active())return;let r=[];const u=()=>{try{r=JSON.parse(n.textContent||'[]')}catch{r=[]}};const i=e=>{if(e instanceof HTMLImageElement)return e;let m=[];try{m=[...e.querySelectorAll(':scope > img, :scope > picture > img')];if(!m.length&&e.matches('picture, figure, [data-kind="image"]'))m=[...e.querySelectorAll('img')]}catch{return null}return m.length===1?m[0]:null};const t=(e,v)=>{if(!e.children.length){e.textContent=v;return}const a=[],w=e.ownerDocument.createTreeWalker(e,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode())a.push(x);if(!a.length){e.textContent=v;return}const o=e.textContent||'';let p=0;while(p<o.length&&p<v.length&&o[p]===v[p])p++;let s=0;while(s<o.length-p&&s<v.length-p&&o[o.length-s-1]===v[v.length-s-1])s++;const z=o.length-s,c=v.slice(p,v.length-s);let d=0,f=-1,l=-1;a.forEach((q,i)=>{const b=d,h=d+q.data.length;if((p===z?p>=b&&p<=h:h>p&&b<z)){if(f<0)f=i;l=i}d=h});if(f<0){d=0;for(const q of a){if(p<=d+q.data.length){const i=Math.max(0,p-d);q.data=q.data.slice(0,i)+c+q.data.slice(i);return}d+=q.data.length}a[a.length-1].data+=c;return}d=0;a.forEach((q,i)=>{if(i<f||i>l){d+=q.data.length;return}const b=d,h=Math.max(0,p-b),m=Math.max(0,b+q.data.length-z);q.data=q.data.slice(0,h)+(i===f?c:'')+(m?q.data.slice(q.data.length-m):'');d=b+q.data.length})};const a=()=>{if(!active())return;u();r.forEach(q=>{let e=[];try{e=document.querySelectorAll(q.selector)}catch{return}e.forEach(v=>{if(q.textContent!==undefined&&v.textContent!==q.textContent)t(v,q.textContent);if(q.imageSource!==undefined){const g=i(v);if(g){if(g.getAttribute('src')!==q.imageSource)g.setAttribute('src',q.imageSource);g.removeAttribute('srcset');const p=g.closest('picture');if(p)p.querySelectorAll('source').forEach(s=>{s.removeAttribute('src');s.removeAttribute('srcset')})}}})})};new MutationObserver(a).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['src','srcset']});a();document.addEventListener('DOMContentLoaded',a,{once:true})})();</script>
+<!-- HTML_VISUAL_TWEAKER:END -->
+</head>
+<body>
+
+<div id="deck">
+
+<!-- ========== 01 封面 ========== -->
+<section class="slide" id="s1" style="background:linear-gradient(160deg,#F6FCFF 60%,#E6F7FD)">
+  <div class="blob" style="width:44vw;height:44vw;border-radius:60% 40% 55% 45%;right:-10vw;top:-12vw;opacity:.16"></div>
+  <div class="blob" style="width:24vw;height:24vw;border-radius:50%;left:-6vw;bottom:-8vw;opacity:.14"></div>
+  <div class="slide-inner" style="align-items:flex-start">
+    <div class="kicker">CAMPUS CO-BRANDING PROPOSAL</div>
+    <div class="logo-pair" style="margin-bottom:22px">
+      <img class="logo-img" src="assets/logo-chaoxing.png" alt="超星学习通" style="width:52px;height:52px">
+      <span class="logo-x" style="font-size:24px">×</span>
+      <img class="logo-img" src="assets/logo-iqiyi.png" alt="爱奇艺" style="width:52px;height:52px">
+    </div>
+    <h1 class="big">校园联合<span class="hl">推广方案</span></h1>
+    <p class="sub" style="margin-top:18px;font-size:17px">爱奇艺 × 超星学习通</p>
+    <div style="margin-top:34px;display:flex;gap:10px;flex-wrap:wrap">
+      <span class="badge">思维拓展 × 2</span>
+      <span class="badge">基础落地 × 2</span>
+      <span class="badge">全年节奏协同</span>
+    </div>
+    <div class="tag" style="position:absolute;right:8%;bottom:10%;transform:rotate(-6deg);background:var(--lime);color:var(--ink);font-size:15px;padding:10px 20px;border-radius:12px">你好，新同学 ↓</div>
+  </div>
+</section>
+
+<!-- ========== 02 为什么是学习通 ========== -->
+<section class="slide" id="s2">
+  <div class="slide-inner">
+    <div class="kicker">PART 01 / WHY CHAOXING</div>
+    <h2 class="title">为什么选学习通？<span class="hl">10 个大学生，8 个在用</span></h2>
+    <p class="sub" style="margin-bottom:30px">教育类榜单 Top1 的国民级校园 App，是爱奇艺触达学生人群最短的通路。</p>
+    <div class="grid g4">
+      <div class="card"><div class="num" style="font-size:38px;color:var(--cyan)">2800+</div><div style="font-weight:800;margin:4px 0">合作高校</div><div style="font-size:13px;color:var(--gray)">覆盖全国高校的规模化阵地</div></div>
+      <div class="card"><div class="num" style="font-size:38px;color:var(--cyan)">2500万</div><div style="font-weight:800;margin:4px 0">日活峰值</div><div style="font-size:13px;color:var(--gray)">高频学习场景，日均活跃在线</div></div>
+      <div class="card"><div class="num" style="font-size:38px;color:var(--red)">16–24岁</div><div style="font-weight:800;margin:4px 0">画像精准</div><div style="font-size:13px;color:var(--gray)">按学校/专业/年级定向，直达学生认证目标人群</div></div>
+      <div class="card"><div class="num" style="font-size:38px;color:var(--red)">530万</div><div style="font-weight:800;margin:4px 0">半月独立访客</div><div style="font-size:13px;color:var(--gray)">校园补给站已验证：饿了么奶茶免单卡日均 3W+ 订单</div></div>
+    </div>
+    <div class="card" style="margin-top:20px;background:var(--ink);color:#fff;border-color:var(--ink)">
+      <span class="tag" style="margin-right:12px">兴趣生态</span>
+      书影音兴趣小组天然活跃，KOC 资源充足，适合轻量化社群传播。
+    </div>
+  </div>
+</section>
+
+<!-- ========== 03 整体策略 ========== -->
+<section class="slide" id="s3" style="background:linear-gradient(180deg,#fff 50%,var(--cyan-light))">
+  <div class="slide-inner">
+    <div class="kicker">PART 02 / STRATEGY</div>
+    <h2 class="title">一个入口，两层打法，全年协同</h2>
+    <div class="card" style="margin:22px 0;border-left:6px solid var(--red)">
+      <p style="font-size:16px;line-height:1.8;font-weight:700">
+        以「学生认证」为统一入口门槛，以「爱奇艺 IP 稀缺周边 + 爆款剧独家体验」为钩子，<br class="desktop-br">
+        通过「<span class="hl">思维拓展开路</span> + <span class="hl-red">基础落地承接</span>」两层打法，覆盖全年认证拉新与会员转化全链路。
+      </p>
+    </div>
+    <div class="grid g2">
+      <div class="card" style="border-color:var(--cyan)">
+        <div class="tag" style="background:var(--cyan)">上篇 · 思维拓展</div>
+        <p style="margin-top:12px;font-size:14px;color:var(--gray);line-height:1.8">
+          <b style="color:var(--ink)">方向一</b> 爆款 IP 学生专属抢先体验<br>
+          <b style="color:var(--ink)">方向二</b> 校园创作官 × 校园大使裂变<br>
+          用 IP 稀缺性和共创感制造差异化 ——「为什么选我们」的核心论据。
+        </p>
+      </div>
+      <div class="card" style="border-color:var(--red)">
+        <div class="tag">下篇 · 基础落地</div>
+        <p style="margin-top:12px;font-size:14px;color:var(--gray);line-height:1.8">
+          <b style="color:var(--ink)">方向三</b> 新生福利季 · 开学追剧不花钱<br>
+          <b style="color:var(--ink)">方向四</b> 爱奇艺校园专属权益站<br>
+          常规资源位 + 权益承接的基础盘，承接上篇带来的流量与转化。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 04 方向一 ========== -->
+<section class="slide" id="s4">
+  <div class="slide-inner">
+    <div class="kicker">UP · DIRECTION 01</div>
+    <h2 class="title">爆款 IP · <span class="hl">学生专属抢先体验</span></h2>
+    <p class="sub" style="margin-bottom:24px">锁定爱奇艺 S 级爆款剧（青春/校园/励志题材优先），全年 2–3 档，为学习通学生打造「专属观剧卡 + IP 周边独家抢」两层稀缺体验，每一层都前置认证门槛。</p>
+    <div class="grid g2" style="align-items:start">
+      <div>
+        <table class="tb">
+          <tr><th>步骤</th><th>动作</th><th>权益 / 门槛</th></tr>
+          <tr><td class="num" style="color:var(--cyan)">①</td><td>领专属观剧卡</td><td>完成学生认证 → 15 天热剧专属观剧卡</td></tr>
+          <tr><td class="num" style="color:var(--cyan)">②</td><td>完成观剧小任务</td><td>在学习通话题页发布剧评 → 弹出「抢周边」资格</td></tr>
+          <tr><td class="num" style="color:var(--cyan)">③</td><td>X 元抢独家周边</td><td>每周限量：收藏卡 / 签名海报 / 同款书签 / 帆布袋</td></tr>
+        </table>
+        <div class="card" style="margin-top:16px">
+          <span class="tag">转化路径</span>
+          <span style="margin-left:10px;font-weight:700">认证 → 体验 → 领取稀缺权益</span>
+        </div>
+      </div>
+      <div class="phone-row">
+        <div><div class="phone"><img src="assets/21.JPG" alt="IP联动示例"></div><div class="phone-lbl">IP 联动示例</div></div>
+        <div><div class="phone"><img src="assets/IMG_3744.PNG" alt="活动页面示例"></div><div class="phone-lbl">活动页面示例</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 05 方向二 ========== -->
+<section class="slide" id="s5" style="background:linear-gradient(180deg,#fff 55%,#FFF5F4)">
+  <div class="slide-inner">
+    <div class="kicker">UP · DIRECTION 02</div>
+    <h2 class="title">校园创作官 × 校园大使 · <span class="hl-red">轻量化裂变</span></h2>
+    <p class="sub" style="margin-bottom:22px">联动学习通书影音兴趣小组，「看 → 分享 → 领证」极低门槛任务，用「会员 + IP 周边 + 联合电子证书」驱动低成本长尾拉新。</p>
+    <div class="grid g2" style="align-items:start">
+      <div style="display:grid;gap:14px">
+        <div class="card">
+          <span class="tag" style="background:var(--cyan)">玩法一 · 创作官</span>
+          <p style="margin-top:10px;font-size:14px;line-height:1.8;color:var(--gray)">
+            完成学生认证 + 连续 7 天观看指定内容 ≥30 分钟 + 弹幕/剧评，即可获得 <b style="color:var(--ink)">VIP + 爱奇艺校园创作官电子证书</b>。证书可分享到个人主页/朋友圈，自带二次传播。
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag">玩法二 · 校园大使</span>
+          <table class="tb" style="margin-top:10px">
+            <tr><th>阶梯</th><th>条件</th><th>奖励</th></tr>
+            <tr><td>入门级</td><td>拉满 30 人认证</td><td>月卡 + 创作官证书</td></tr>
+            <tr><td>进阶级</td><td>拉满 100 人认证</td><td>年卡 + 实习推荐信 / 主创连线名额</td></tr>
+          </table>
+        </div>
+      </div>
+      <div style="display:grid;gap:14px">
+        <div class="phone-row" style="flex-wrap:wrap;gap:14px">
+          <div><div class="phone"><img src="assets/IMG_3748.PNG" alt="站内电影小组"></div><div class="phone-lbl">站内电影小组</div></div>
+          <div><div class="phone"><img src="assets/IMG_3749.PNG" alt="小组活动参考"></div><div class="phone-lbl">小组活动参考</div></div>
+          <div><div class="phone"><img src="assets/IMG_3752.PNG" alt="活动案例参考"></div><div class="phone-lbl">活动案例参考</div></div>
+        </div>
+        <div class="card" style="background:var(--ink);color:#fff;border-color:var(--ink)">
+          <span class="tag" style="background:var(--lime);color:var(--ink)">证书亮点</span>
+          <p style="margin-top:10px;font-size:13px;line-height:1.8">双 logo 联合盖章 · 唯一数字编号扫码验真 · 可分享自带传播</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 06 方向三 ========== -->
+<section class="slide compact" id="s6">
+  <div class="slide-inner">
+    <div class="kicker">DOWN · DIRECTION 03</div>
+    <h2 class="title">新生福利季 · <span class="hl">开学追剧不花钱</span></h2>
+    <p class="sub" style="margin-bottom:16px">瞄准每年 9 月新生入学高峰（9.1 – 9.30 集中投放），打出「爆款剧体验卡 + 认证专属抽奖」新生福利包，所有福利前置学生认证门槛。</p>
+    <div class="grid g3" style="margin-bottom:14px">
+      <div class="card"><div class="num" style="font-size:22px;color:var(--cyan)">认证即送</div><p style="font-size:13px;color:var(--gray);margin-top:6px">15 天爆款剧专属观剧卡，随开学档热剧动态更新</p></div>
+      <div class="card"><div class="num" style="font-size:22px;color:var(--red)">前 10 万名抽奖</div><p style="font-size:13px;color:var(--gray);margin-top:6px">IP 签名海报 / 同款书签 / 帆布袋，抽完即止</p></div>
+      <div class="card"><div class="num" style="font-size:22px;color:var(--cyan-deep)">年卡学生价</div><p style="font-size:13px;color:var(--gray);margin-top:6px">认证后 7 天内开通月卡，享学生专属优惠价</p></div>
+    </div>
+    <table class="tb" style="margin-bottom:14px">
+      <tr><th>资源位</th><th>曝光量级</th><th>投放策略</th></tr>
+      <tr><td>APP 开屏</td><td class="num" style="color:var(--red);font-weight:800">2000万+</td><td>9 月 1 日单日引爆</td></tr>
+      <tr><td>首页 Banner 轮播</td><td class="num" style="color:var(--red);font-weight:800">1500万+</td><td>9.1 – 9.7 承接 7 天</td></tr>
+      <tr><td>活动助手站内订阅号</td><td class="num" style="color:var(--red);font-weight:800">1000万+ 触达</td><td>2 篇推文定向推送</td></tr>
+    </table>
+    <div class="phone-row" style="flex-wrap:wrap">
+      <div><div class="phone" style="max-width:150px"><img src="assets/res-splash.png" alt="开屏资源位"></div><div class="phone-lbl">开屏</div></div>
+      <div><div class="phone" style="max-width:150px"><img src="assets/res-banner.png" alt="Banner资源位"></div><div class="phone-lbl">首页 Banner</div></div>
+      <div><div class="phone" style="max-width:150px"><img src="assets/res-new-sub-full.png" alt="订阅号资源位"></div><div class="phone-lbl">订阅号推送</div></div>
+      <div><div class="phone" style="max-width:150px"><img src="assets/IMG_3759.PNG" alt="站内活动案例"></div><div class="phone-lbl">站内案例</div></div>
+      <div><div class="phone" style="max-width:150px"><img src="assets/IMG_3760.PNG" alt="站内活动案例"></div><div class="phone-lbl">站内案例</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 07 方向四 ========== -->
+<section class="slide" id="s7" style="background:linear-gradient(180deg,#fff 55%,var(--cyan-light))">
+  <div class="slide-inner">
+    <div class="kicker">DOWN · DIRECTION 04</div>
+    <h2 class="title">爱奇艺校园专属权益站 · <span class="hl">全年常驻</span></h2>
+    <p class="sub" style="margin-bottom:22px">在校园补给站预留爱奇艺固定 icon 球位置，动态权益标签随热剧更新自动切换，形成爱奇艺在学习通的长期官方权益出口。</p>
+    <div class="grid g2" style="align-items:start">
+      <div style="display:grid;gap:14px">
+        <table class="tb">
+          <tr><th>用户状态</th><th>可享权益</th></tr>
+          <tr><td>未认证</td><td>一键学生认证（学习通身份直连，跳过学信网，<b>3 秒完成</b>）</td></tr>
+          <tr><td>已认证非会员</td><td>影视年卡 5 折 / 月卡 5 折 + 每月 IP 体验卡领取</td></tr>
+        </table>
+        <div class="card">
+          <span class="tag" style="background:var(--cyan)">站外协同</span>
+          <p style="margin-top:10px;font-size:13px;color:var(--gray);line-height:1.7">KOC 爆款视频宣传资源位学生权益（参考：智行 / 滴滴抖音案例），到期前推送权益提醒促进续费。</p>
+        </div>
+        <div style="font-size:12.5px;color:var(--gray);line-height:2.1;padding-left:4px">
+          <div style="font-weight:700;letter-spacing:.04em;margin-bottom:2px">KOC 爆款视频参考 ↗</div>
+          <a href="https://v.douyin.com/yZurzx82kxo/" target="_blank" rel="noopener" style="color:var(--cyan-deep);text-decoration:none;font-weight:600">智行：https://v.douyin.com/yZurzx82kxo/</a><br>
+          <a href="https://www.douyin.com/video/7711647541498111717" target="_blank" rel="noopener" style="color:var(--cyan-deep);text-decoration:none;font-weight:600">滴滴：https://www.douyin.com/video/7711647541498111717</a>
+        </div>
+      </div>
+      <div class="phone-row">
+        <div><div class="phone"><img src="assets/IMG_3762.PNG" alt="补给站权益位"></div><div class="phone-lbl">补给站权益位</div></div>
+        <div><div class="phone"><img src="assets/IMG_3763.PNG" alt="权益落地页"></div><div class="phone-lbl">权益落地页</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 08 全年节奏与预期 ========== -->
+<section class="slide" id="s8">
+  <div class="slide-inner">
+    <div class="kicker">PART 03 / ROADMAP & ROI</div>
+    <h2 class="title">全年节奏 · <span class="hl-red">预期认证增量</span></h2>
+    <div class="grid g4" style="margin:26px 0">
+      <div class="card" style="border-top:5px solid var(--cyan)">
+        <div style="font-size:12px;color:var(--gray);font-weight:700;letter-spacing:.08em">全年 2–3 档</div>
+        <div style="font-weight:900;font-size:17px;margin:6px 0">方向一 · IP 联动</div>
+        <div class="num" style="font-size:30px;color:var(--cyan)">10万+<span style="font-size:14px">/剧</span></div>
+      </div>
+      <div class="card" style="border-top:5px solid var(--red)">
+        <div style="font-size:12px;color:var(--gray);font-weight:700;letter-spacing:.08em">持续进行</div>
+        <div style="font-weight:900;font-size:17px;margin:6px 0">方向二 · 创作官×大使</div>
+        <div class="num" style="font-size:30px;color:var(--red)">5万+<span style="font-size:14px">/月</span></div>
+      </div>
+      <div class="card" style="border-top:5px solid var(--cyan-deep)">
+        <div style="font-size:12px;color:var(--gray);font-weight:700;letter-spacing:.08em">每年 9 月</div>
+        <div style="font-weight:900;font-size:17px;margin:6px 0">方向三 · 新生福利季</div>
+        <div class="num" style="font-size:30px;color:var(--cyan-deep)">10万+<span style="font-size:14px">/季</span></div>
+      </div>
+      <div class="card" style="border-top:5px solid var(--lime)">
+        <div style="font-size:12px;color:var(--gray);font-weight:700;letter-spacing:.08em">全年常驻</div>
+        <div style="font-weight:900;font-size:17px;margin:6px 0">方向四 · 权益站</div>
+        <div class="num" style="font-size:30px;color:#7AA01C">5万+<span style="font-size:14px">/月</span></div>
+      </div>
+    </div>
+    <div class="card" style="background:var(--ink);color:#fff;border-color:var(--ink);display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <span class="tag">协同逻辑</span>
+      <span style="font-size:14px;line-height:1.8">思维拓展制造声量与差异化 → 基础落地承接流量与转化 → 权益站沉淀长期复购。按学习通过往同类合作数据测算。</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 09 结尾 ========== -->
+<section class="slide" id="s9" style="background:linear-gradient(150deg,var(--cyan) 0%,var(--cyan-deep) 100%)">
+  <div class="blob" style="background:#fff;width:36vw;height:36vw;border-radius:50%;right:-12vw;bottom:-14vw;opacity:.1"></div>
+  <div class="slide-inner" style="align-items:flex-start;color:#fff">
+    <div class="kicker" style="color:rgba(255,255,255,.75)">THANK YOU</div>
+    <h1 class="big" style="color:#fff">期待与您合作</h1>
+    <p style="margin-top:20px;font-size:16px;opacity:.9;line-height:1.9">爱奇艺 × 超星学习通 · 校园联合推广方案</p>
+    <div class="logo-pair" style="margin-top:36px">
+      <img class="logo-img" src="assets/logo-chaoxing.png" alt="超星学习通" style="width:44px;height:44px">
+      <span style="font-weight:800;letter-spacing:.1em;color:#fff">×</span>
+      <img class="logo-img" src="assets/logo-iqiyi.png" alt="爱奇艺" style="width:44px;height:44px">
+    </div>
+  </div>
+</section>
+
+</div><!-- /deck -->
+
+<!-- 图片放大 -->
+<div id="lightbox">
+  <button class="lb-close" aria-label="关闭">✕</button>
+  <img src="" alt="">
+  <div class="lb-cap"></div>
+</div>
+
+<!-- HUD -->
+<div class="hud hud-left">
+  <div class="brand-mark">
+    <img class="logo-img" src="assets/logo-chaoxing.png" alt="学习通" style="width:26px;height:26px"><span class="brand-x">×</span><img class="logo-img" src="assets/logo-iqiyi.png" alt="爱奇艺" style="width:26px;height:26px">
+    <span class="txt" style="color:var(--gray);font-weight:600;font-size:13px">校园联合推广方案</span>
+  </div>
+</div>
+<div class="hud hud-dots" id="dots"></div>
+<div class="hud hud-right">
+  <div class="pager" id="pager">01 / 09</div>
+  <button class="nav-btn" id="prev" aria-label="上一页">↑</button>
+  <button class="nav-btn" id="next" aria-label="下一页">↓</button>
+</div>
+
+<script>
+(function(){
+  var deck=document.getElementById('deck');
+  var slides=deck.children.length;
+  var idx=0, locked=false;
+  var pager=document.getElementById('pager');
+  var dotsBox=document.getElementById('dots');
+  for(var i=0;i<slides;i++){
+    (function(n){
+      var b=document.createElement('button');
+      b.setAttribute('aria-label','第'+(n+1)+'页');
+      b.onclick=function(){go(n)};
+      dotsBox.appendChild(b);
+    })(i);
+  }
+  var dots=dotsBox.children;
+  function render(){
+    deck.style.transform='translateY('+(-idx*100)+'vh)';
+    pager.textContent=String(idx+1).padStart(2,'0')+' / '+String(slides).padStart(2,'0');
+    for(var i=0;i<slides;i++) dots[i].classList.toggle('on',i===idx);
+  }
+  function go(n){
+    n=Math.max(0,Math.min(slides-1,n));
+    if(n===idx) return;
+    idx=n; render();
+    locked=true; setTimeout(function(){locked=false},780);
+  }
+  document.getElementById('prev').onclick=function(){go(idx-1)};
+  document.getElementById('next').onclick=function(){go(idx+1)};
+  window.addEventListener('keydown',function(e){
+    if(lb.classList.contains('on')){if(e.key==='Escape')closeLb();return}
+    if(e.key==='ArrowDown'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(idx+1)}
+    else if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();go(idx-1)}
+    else if(e.key==='Home'){go(0)} else if(e.key==='End'){go(slides-1)}
+  });
+  var wheelT=0;
+  window.addEventListener('wheel',function(e){
+    if(lb.classList.contains('on')) return;
+    var now=Date.now();
+    if(locked||now-wheelT<500||Math.abs(e.deltaY)<20) return;
+    var slide=document.querySelectorAll('.slide')[idx];
+    var canScrollDown=slide.scrollTop+slide.clientHeight<slide.scrollHeight-4;
+    var canScrollUp=slide.scrollTop>4;
+    if(e.deltaY>0&&canScrollDown) return;
+    if(e.deltaY<0&&canScrollUp) return;
+    wheelT=now; go(idx+(e.deltaY>0?1:-1));
+  },{passive:true});
+  var ty=0;
+  window.addEventListener('touchstart',function(e){ty=e.touches[0].clientY},{passive:true});
+  window.addEventListener('touchend',function(e){
+    var d=e.changedTouches[0].clientY-ty;
+    if(Math.abs(d)>50&&!locked) go(idx+(d<0?1:-1));
+  },{passive:true});
+  render();
+
+  /* ===== lightbox ===== */
+  var lb=document.getElementById('lightbox');
+  var lbImg=lb.querySelector('img');
+  var lbCap=lb.querySelector('.lb-cap');
+  function closeLb(){lb.classList.remove('on')}
+  lb.addEventListener('click',function(e){if(e.target!==lbImg)closeLb()});
+  document.querySelectorAll('.phone img').forEach(function(im){
+    im.addEventListener('click',function(){
+      lbImg.src=im.src;
+      lbCap.textContent=im.closest('.phone').parentElement.querySelector('.phone-lbl')?.textContent||im.alt;
+      lb.classList.add('on');
+    });
+  });
+})();
+</script>
+</body>
+</html>
